@@ -1,0 +1,465 @@
+/* ==========================================
+   KREAM DESIGN SYSTEM SPECIFICATION (K-INSULATION)
+   ========================================== */
+
+:root {
+  /* Typography */
+  --font-primary: "Pretendard Variable", Pretendard, -apple-system, system-ui, Roboto, sans-serif;
+
+  /* Color Palette - Authentic KREAM Grays */
+  --color-bg: #ffffff;
+  --color-ink-strong: #000000;
+  --color-ink: #222222;
+  
+  --grey-dark-75: #404040;
+  --grey-dark-50: #787878;
+  --grey-border-medium: #d3d3d3;
+  --grey-border-light: #ebebeb;
+  --grey-border-extra-light: #f0f0f0;
+  --grey-fill-light: #f4f4f4;
+  --grey-surface-extra-light: #fafafa;
+  --grey-banner-card: #f5f5f5;
+
+  /* KREAM Teal Accent */
+  --color-teal: rgb(17, 161, 151);
+
+  /* Radius Scale */
+  --radius-banner: 16px;
+  --radius-chip: 30px;
+  --radius-button: 8px;
+  --radius-row: 6px;
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  padding-bottom: 80px;
+}
+
+/* ==========================================
+   1. GLOBAL HEADER (KREAM 130px Static)
+   ========================================== */
+.global-header {
+  height: 130px;
+  border-bottom: 1px solid var(--grey-border-extra-light);
+  background-color: var(--color-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 30px;
+  padding-bottom: 15px;
+}
+
+.brand-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+  letter-spacing: -0.5px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-item {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-ink);
+  cursor: pointer;
+  padding-bottom: 12px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, font-weight 0.2s ease;
+}
+
+.nav-item.active {
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-ink-strong);
+}
+
+/* ==========================================
+   2. LAYOUT & HERO SUMMARY
+   ========================================== */
+.sim-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 40px 0 40px;
+}
+
+.hero-summary {
+  margin-bottom: 40px;
+}
+
+.summary-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.summary-desc {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--grey-dark-50);
+  line-height: 1.5;
+}
+
+.accent-teal {
+  color: var(--color-teal);
+  font-weight: 700;
+}
+
+/* ==========================================
+   KREAM STYLE COMPARISON BANNER
+   ========================================== */
+.comparison-banner {
+  background-color: var(--grey-banner-card);
+  border: 1px solid var(--grey-border-light);
+  border-radius: var(--radius-banner);
+  padding: 24px 32px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banner-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-teal);
+  letter-spacing: 1px;
+}
+
+.banner-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stat-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+}
+
+.stat-value .highlight {
+  color: var(--color-teal);
+}
+
+/* 2분할 챔버 카드 구조 */
+.chambers-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* ==========================================
+   3. CHAMBER CARD (KREAM Radius 16px)
+   ========================================== */
+.chamber-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--grey-border-light);
+  border-radius: var(--radius-banner);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chamber-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chamber-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey-dark-50);
+  letter-spacing: 0.5px;
+}
+
+.chamber-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+}
+
+/* Canvas & Thermal Visual Representation */
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: var(--radius-row);
+  background-color: var(--grey-banner-card);
+  overflow: hidden;
+  border: 1px solid var(--grey-border-light);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.temp-indicator {
+  position: absolute;
+  top: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.temp-indicator.hot-side {
+  left: 10px;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: rgb(239, 68, 68);
+}
+
+.temp-indicator.cold-side {
+  right: 10px;
+  background-color: rgba(59, 130, 246, 0.1);
+  color: rgb(59, 130, 246);
+}
+
+/* ==========================================
+   4. INTERACTIVE CONTROLS (KREAM Radii 30px / 8px)
+   ========================================== */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--grey-border-extra-light);
+  border-bottom: 1px solid var(--grey-border-extra-light);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey-dark-75);
+}
+
+/* KREAM Filter Chip (Height 30px, Radius 30px) */
+.gas-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-chip);
+  border: none;
+  background-color: var(--grey-fill-light);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease, font-weight 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover {
+  background-color: var(--grey-border-medium);
+}
+
+.chip.active {
+  background-color: var(--color-ink-strong);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+/* KREAM Style Custom Slider (Radius 8px) */
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.kream-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-button);
+  background: var(--grey-border-light);
+  outline: none;
+}
+
+.kream-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-ink-strong);
+  cursor: pointer;
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.1s ease;
+}
+
+.kream-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================
+   5. DATA DASHBOARD (KREAM Radius 6px Rows)
+   ========================================== */
+.metrics-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  background-color: var(--grey-surface-extra-light);
+  border-radius: var(--radius-row);
+  border: 1px solid transparent;
+}
+
+.metric-key {
+  font-size: 13px;
+  color: var(--grey-dark-50);
+}
+
+.metric-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.highlight-teal {
+  background-color: rgba(17, 161, 151, 0.04);
+}
+
+.highlight-teal .metric-key {
+  color: var(--color-teal);
+}
+
+.highlight-teal .metric-val {
+  color: var(--color-teal);
+}
+
+.final-k {
+  height: 48px;
+  background-color: var(--grey-fill-light);
+  border: 1px solid var(--grey-border-light);
+  margin-top: 4px;
+}
+
+.final-k .metric-key {
+  font-size: 14px;
+  color: var(--color-ink-strong);
+}
+
+.final-k .metric-val {
+  font-size: 16px;
+  color: var(--color-ink-strong);
+}
+
+.font-bold {
+  font-weight: 700 !important;
+}
+
+/* ==========================================
+   6. ACADEMIC QUICK GUIDE
+   ========================================== */
+.academic-guide {
+  border-top: 1px solid var(--grey-border-light);
+  padding-top: 40px;
+  margin-top: 16px;
+}
+
+.guide-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+  margin-bottom: 20px;
+}
+
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: var(--grey-surface-extra-light);
+  border-radius: var(--radius-row);
+  border: 1px solid var(--grey-border-light);
+}
+
+.guide-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+  background-color: var(--grey-fill-light);
+  padding: 6px 12px;
+  border-radius: var(--radius-chip);
+  white-space: nowrap;
+}
+
+.guide-desc {
+  font-size: 14px;
+  color: var(--grey-dark-75);
+  line-height: 1.5;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 900px) {
+  .chambers-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
